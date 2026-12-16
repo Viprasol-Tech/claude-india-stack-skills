@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude India Stack Skills: Claude Code skills for building in India - UPI, GST, Aadhaar, Account Aggregator, DPDP." width="100%">
 
-### Claude Code skills for building products in India
+# Claude India Stack Skills: UPI, GST, Aadhaar and DPDP
+
+Claude Code skills for building products in India.
 
 **UPI · GST & e-invoicing · PAN / GSTIN / IFSC / Aadhaar · eKYC & DigiLocker · Account Aggregator · RBI rules · DPDP Act**<br>
 Generic AI coding tools don't know NPCI circulars, Rule 46 or the Aadhaar Data Vault. These skills do.
@@ -13,7 +15,7 @@ Generic AI coding tools don't know NPCI circulars, Rule 46 or the Aadhaar Data V
 [![Skills](https://img.shields.io/badge/skills-7-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-india-stack-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-india-stack-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -66,7 +68,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`)
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-india-stack-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`)
 
 ```bash
 git clone https://github.com/Viprasol-Tech/claude-india-stack-skills
@@ -109,6 +119,30 @@ Aadhaar is only ever printed masked (`XXXX XXXX 1234`).
 $ python upi_link.py build --pa shop@okaxis --pn "Asha Stores" --am 499 --tr ORD-1001 --mode 01
 upi://pay?pa=shop@okaxis&pn=Asha%20Stores&tr=ORD-1001&am=499.00&cu=INR&mode=01
 ```
+
+## ❓ Questions people ask
+
+### How many times can I call UPI Check Transaction Status, and when?
+
+At most 3 times, preferably within 2 hours. The first call should come no earlier than 60 seconds after initiation, per NPCI's 2026 consolidated circular, as of November 2026. An April 2025 circular said 90 seconds. Errors listed as final in NPCI Annexure C mean failed, so stop checking.
+[More on this](plugins/india-stack/skills/upi-payments/SKILL.md)
+
+### Why does the GST e-invoice portal (IRP) reject my invoice for late reporting?
+
+Taxpayers with annual aggregate turnover of ₹10 crore or more cannot report an invoice, credit note or debit note to the IRP more than 30 days after its date, and the IRP enforces this. E-invoicing is mandatory once turnover exceeded ₹5 crore in any financial year since 2017-18, as of November 2026.
+[More on this](plugins/india-stack/skills/gst-invoicing/SKILL.md)
+
+### Can my Indian merchant site store customers' card numbers?
+
+No. Since 1 October 2022, only card issuers and card networks may store card data. Merchants and payment aggregators may keep only the last four digits and the card issuer's name for tracking and reconciliation. Saved cards use card-on-file tokenisation, created with explicit customer consent and AFA. Checked as of November 2026.
+[More on this](plugins/india-stack/skills/rbi-payment-rules/SKILL.md)
+
+### What is the DPDP Act deadline to report a data breach in India?
+
+Under the DPDP Rules, tell the Data Protection Board without delay and send a detailed report within 72 hours of becoming aware, unless the Board allows more time. Tell each affected person without delay too. Breach reporting and most other obligations start around 13 May 2027, as of November 2026.
+[More on this](plugins/india-stack/skills/dpdp-privacy/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
